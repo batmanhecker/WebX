@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="WebX — a focused browser workspace for the web.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235689ff'/%3E%3Ctext x='32' y='45' font-size='42' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+  <title>WebX — Browser workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="chrome">
+      <div class="tab-strip" id="tabStrip" role="tablist" aria-label="Browser tabs"></div>
+      <button class="new-tab icon-button" id="newTab" aria-label="New tab" title="New tab">+</button>
+      <div class="window-actions">
+        <button class="icon-button" id="fullscreenButton" aria-label="Toggle full screen" title="Full screen">⛶</button>
+        <button class="icon-button" id="settingsButton" aria-label="Settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Browser controls">
+      <div class="nav-controls">
+        <button class="icon-button" id="backButton" aria-label="Back" title="Back">←</button>
+        <button class="icon-button" id="forwardButton" aria-label="Forward" title="Forward">→</button>
+        <button class="icon-button" id="reloadButton" aria-label="Reload" title="Reload">↻</button>
+        <button class="icon-button home-button" id="homeButton" aria-label="Home" title="Home">⌂</button>
+      </div>
+      <form class="address-form" id="addressForm" autocomplete="off">
+        <span class="address-mark" aria-hidden="true">⌕</span>
+        <input id="addressInput" type="text" spellcheck="false" aria-label="Search or enter address" placeholder="Search or enter a web address">
+        <button type="button" class="bookmark-toggle" id="bookmarkButton" aria-label="Bookmark this page" title="Bookmark">☆</button>
+        <button type="submit" class="go-button" aria-label="Go">↵</button>
+        <div class="suggestions" id="suggestions" role="listbox" hidden></div>
+      </form>
+      <button class="icon-button tools-toggle" id="toolsButton" aria-label="Open WebX tools" title="WebX tools">⚒</button>
+      <button class="icon-button devtools-toggle" id="devtoolsButton" aria-label="Toggle developer tools" title="Developer tools">⌘</button>
+    </section>
+
+    <nav class="bookmarks-bar" id="bookmarksBar" aria-label="Bookmarks">
+      <span class="bar-label">BOOKMARKS</span>
+      <div class="bookmark-items" id="bookmarkItems"></div>
+      <button class="bar-action" id="allBookmarksButton">All bookmarks <span>↗</span></button>
+    </nav>
+
+    <section class="browser-stage">
+      <div class="load-line" id="loadLine" aria-hidden="true"></div>
+      <div class="page-viewport" id="pageViewport">
+        <div class="internal-page" id="internalPage"></div>
+        <iframe id="siteFrame" title="Website content" hidden referrerpolicy="no-referrer" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+        <div class="workspace-wrap" id="workspaceWrap" hidden>
+          <div class="workspace-notice"><span class="status-dot"></span><span>Isolated WebX preview</span><span class="notice-detail">Scripts run in a sandbox without access to WebX or your browser storage.</span></div>
+          <iframe id="workspaceFrame" title="WebX source preview" sandbox="allow-scripts"></iframe>
+        </div>
+        <div class="page-notice" id="pageNotice" hidden></div>
+      </div>
+    </section>
+
+    <section class="devtools" id="devtools" hidden aria-label="Developer tools">
+      <div class="devtools-head">
+        <div class="devtools-tabs" role="tablist" aria-label="Developer tool panels">
+          <button class="devtab active" data-panel="elements">Elements</button>
+          <button class="devtab" data-panel="console">Console</button>
+          <button class="devtab" data-panel="network">Network</button>
+          <button class="devtab" data-panel="sources">Sources</button>
+          <button class="devtab" data-panel="storage">Storage</button>
+        </div>
+        <div class="devtools-actions">
+          <span id="devtoolsScope">WebX page</span>
+          <button class="icon-button small" id="clearDevtools" title="Clear panel">⌫</button>
+          <button class="icon-button small" id="closeDevtools" title="Close developer tools">×</button>
+        </div>
+      </div>
+      <div class="devtools-content" id="devtoolsContent"></div>
+    </section>
+    <footer class="statusbar">
+      <span><i class="status-dot"></i><span id="statusText">WebX is ready</span></span>
+      <span class="status-right" id="statusRight">Private, isolated workspace</span>
+    </footer>
+  </main>
+  <div class="overlay-root" id="overlayRoot"></div>
+  <script src="script.js"></script>
+</body>
+</html>
